@@ -1,10 +1,11 @@
+
+/* ===== כללי ===== */
 body {
-  color: #2f2f2f;
-  background-color: #efefef;
+  background-color: darkgray; 
 }
 
-.container {
-  width: 900px;
+h2 {
+  color: navy; 
 }
 
 /* ===== ראש הדף והתפריט ===== */
@@ -13,18 +14,32 @@ body {
   font-size: 40px;
 }
 
-.intro {
-  font-size: 20px;
-  color: #333333;
-}
-
 .highlight {
   background-color: yellow;
 }
 
+.intro {
+  font-size: 20px;
+  color: darkslategray;
+}
+/* ===== אזורי התוכן ===== */
+.block {
+  background-color: white;
+  width: 700px;
+  box-shadow: 0 2px 8px gray;
+}
+
+body {
+  background-color: #f0f0f0;
+}
+
 #main-image {
   width: 400px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 8px gray;
+}
+
+#info-table {
+  width: 100%;
 }
 
 .side-image {
@@ -36,56 +51,52 @@ body {
   color: darkred;
 }
 
-/* ===== אזורי התוכן ===== */
-.block {
-  background-color: white;
-  width: 700px;
-  box-shadow: 0 2px 8px gray;
-}
-
 .block:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-
-h2 {
-  color: navy;
-}
-
-#info-table {
-  width: 100%;
-}
-
-tbody tr:hover {
-  background-color: #fff3cd;
+  box-shadow: 0 6px 16px gray;
 }
 
 /* ===== רשימות וטבלה ===== */
 .ingredients-list li:first-child {
-  color: darkgreen;
+  color: darkorange;
 }
 
 .steps-list li:last-child {
-  color: darkblue;
+  color: forestgreen;
 }
 
-/* ===== פסאודו-אלמנטים ===== */
+tbody tr:hover {
+  background-color: lightyellow;
+}
 .ingredients-list li::before {
-  content: "✓ ";
+  content: "V ";
   color: green;
 }
-
+/* ===== פסאודו-אלמנטים ===== */
 h2::after {
-  content: " *";
-  color: darkred;
+  content: " ★";
+  color: darkorange;
 }
 
-#page-footer::before {
-  content: "★ ";
-  color: darkred;
+/*הסימן 💡   */
+#page-footer p::before {
+  content: "💡 ";
 }
+.container {
+  width: 900px;
+  margin: auto; /* הדף יתמקד באמצע ולא בצד. */
+
+}
+
+
 
 /*
-תשובה א': עדיף לכתוב סלקטור אחד של class (כמו .block) ולא חמישה סלקטורים של id. שימוש ב-class חוסך כפילות קוד, שומר על תחזוקה קלה וברורה, ומאפשר להחיל את אותו עיצוב על כל האלמנטים המשותפים בקלות בלי לתחזק חמישה בלוקים נפרדים.
+  תשובה לשאלה בחלק ב':
+  עדיף להשתמש בסלקטור class אחד (.block).
+  הסיבה היא ש-class מיועד בדיוק למצבים שבהם רוצים לתת עיצוב זהה לכמה אלמנטים יחד בבת אחת.
+  שימוש ב-id היה מחייב אותנו לכתוב 5 חוקים שונים שעושים בדיוק את אותו הדבר, וזה יוצר קוד ארוך וכפול.
 
-תשובה ב': קביעת רוחב וגובה קבועים (200px על 200px) על תמונה שהיחס המקורי שלה בין רוחב לגובה שונה עשויה לעוות או למתוח/לכווץ אותה (או לפגוע בפרופורציות שלה, בהתאם לאופן הצגתה). זה קורה כי אילצנו את שני הממדים במקביל בלי לשמור על יחס הממדים המקורי. כדי למנוע עיוות בפרופורציות, כדאי לקבוע רק ממד אחד (למשל width בלבד) כדי שהשני יתעדכן אוטומטית ביחס טבעי, או להשתמש ב-object-fit (כמו object-fit: cover) כאשר מוגדרים רוחב וגובה.
+  תשובה לשאלה בחלק ה':
+  הדף היה צמוד לצד כי ברירת המחדל של אלמנטים היא לתפוס את כל רוחב המסך.
+  כדי למרכז את הדף, עטפנו את הכל ב-container, הגדרנו לו רוחב קבוע של 900px ונתנו לו margin: auto.
+  זה גורם לדפדפן לחשב את השוליים משני הצדדים באופן שווה ולדחוף את כל האתר בבת אחת לאמצע המסך.
 */

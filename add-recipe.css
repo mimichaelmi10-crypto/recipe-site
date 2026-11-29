@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f6f8fa;
+    margin: 0;
+    padding: 1rem; /* שונה מ-16px ל-1rem בחלק ג' סעיף 2 */
+}
+
+form {
+    background: #ffffff;
+    max-width: 600px; /* שונה מ-width ל-max-width בחלק ג' סעיף 2 */
+    margin: 0 auto;
+    padding: 1.5rem; /* שונה מ-24px ל-1.5rem בחלק ג' סעיף 2 */
+    border-radius: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+h1 {
+    font-weight: bold;
+    text-align: center;
+    margin-top: 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-weight: bold;
+    font-size: 1rem; /* שונה מ-16px ל-1rem בחלק ג' סעיף 2 */
+}
+
+input:not([type="checkbox"], [type="radio"]), select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1rem; /* שונה מ-16px ל-1rem בחלק ג' סעיף 2 */
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+fieldset {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2e5597;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    accent-color: #2e5597;
+}
+
+button {
+    background-color: #2e5597;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 1rem; /* שונה מ-16px ל-1rem בחלק ג' סעיף 2 */
+    cursor: pointer;
+    min-height: 44px;
+    width: 100%; /* במסך קטן הכפתור מתפרס לכל הרוחב (חלק ג' סעיף 4) */
+}
+
+button:hover {
+    background-color: #1f3b6c;
+}
+
+/* --- התאמה לכל מסך--- */
+@media (width >= 700px) {
+    form {
+        padding: 2rem;
+    }
+
+    .row {
+        flex-direction: row;
+    }
+
+    .row .field {
+        flex: 1;
+    }
+
+    button {
+        width: auto;
+        align-self: center;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* חלק ג' */
+/* סעיף 1 */
+/* הבעיה הראונה היא שהשדות הקטנים עומדים בטור מה שתופס המון מקום בגובה של המסך ומצריך גרירה מיותרת
+הבעיה השניה היא הכפתור שליחה שמתרחב לגמרי  */
+/* סעיף 5 */
+/* ברוחב 700 פיקסלים כי הגדרתי ב@media (width >= 700px)  ברגע שהמסך מגיע ל700 פיקסלים ומעלה ההוראה נכנסת לתוקף והופכת את הטור לשורה */
+
+/* 'חלק ד*/
+/* שאלה א' */
+/* ה id זה כמו תעודת זהות יחודית ששייכת רק לדבר אחד בכל העמוד אי אפשר לתת את אותוid ל2 תגיות שונות  name זה השם שדרכו הנתונים נשלחים לשרת כשלוחצים אליו
+ השתמשתי בname כי זה נועד לבחור אפשרות אחת בלבד מתוך קבוצה וכדי שיבין הדפדפן לא יאפשר לבחור את כולם חייבים לתת את אותו name לכולם */
+/* שאלה ב' */
+/* כי קודם בונים את הבסיס למסכים קטנים שזה ברירת מחדל ואז מוסיפים עבור מסכים רחבים יותר
+אם היינו כותבים קודם לרחבים היה יוצר דריסה כי בהתחלה היו מופיעים הכללים הרגילים ואז הם היו מבטלים את המסך הרחב והעיצוב לא היה עובד כמו שצריך */
+/* שאלה ג' */
+/* נוספו סימנים ותווים ואחריהם שמות השדות והערכים
+זה מלמד שהתכונה name זה המפתח שדרכו הדפדפן יודע איך לקרוא לנתון שנשלח. אם לא הייתי עושה ככה לא היה מופע הערך בכתובת ולא היה נשלח בכלל. */
