@@ -1,0 +1,91 @@
+body {
+  color: #2f2f2f;
+  background-color: #efefef;
+}
+
+.container {
+  width: 900px;
+}
+
+/* ===== ראש הדף והתפריט ===== */
+#recipe-title {
+  color: darkred;
+  font-size: 40px;
+}
+
+.intro {
+  font-size: 20px;
+  color: #333333;
+}
+
+.highlight {
+  background-color: yellow;
+}
+
+#main-image {
+  width: 400px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.side-image {
+  width: 200px;
+  height: 200px;
+}
+
+#nav a:hover {
+  color: darkred;
+}
+
+/* ===== אזורי התוכן ===== */
+.block {
+  background-color: white;
+  width: 700px;
+  box-shadow: 0 2px 8px gray;
+}
+
+.block:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  color: navy;
+}
+
+#info-table {
+  width: 100%;
+}
+
+tbody tr:hover {
+  background-color: #fff3cd;
+}
+
+/* ===== רשימות וטבלה ===== */
+.ingredients-list li:first-child {
+  color: darkgreen;
+}
+
+.steps-list li:last-child {
+  color: darkblue;
+}
+
+/* ===== פסאודו-אלמנטים ===== */
+.ingredients-list li::before {
+  content: "✓ ";
+  color: green;
+}
+
+h2::after {
+  content: " *";
+  color: darkred;
+}
+
+#page-footer::before {
+  content: "★ ";
+  color: darkred;
+}
+
+/*
+תשובה א': עדיף לכתוב סלקטור אחד של class (כמו .block) ולא חמישה סלקטורים של id. שימוש ב-class חוסך כפילות קוד, שומר על תחזוקה קלה וברורה, ומאפשר להחיל את אותו עיצוב על כל האלמנטים המשותפים בקלות בלי לתחזק חמישה בלוקים נפרדים.
+
+תשובה ב': קביעת רוחב וגובה קבועים (200px על 200px) על תמונה שהיחס המקורי שלה בין רוחב לגובה שונה עשויה לעוות או למתוח/לכווץ אותה (או לפגוע בפרופורציות שלה, בהתאם לאופן הצגתה). זה קורה כי אילצנו את שני הממדים במקביל בלי לשמור על יחס הממדים המקורי. כדי למנוע עיוות בפרופורציות, כדאי לקבוע רק ממד אחד (למשל width בלבד) כדי שהשני יתעדכן אוטומטית ביחס טבעי, או להשתמש ב-object-fit (כמו object-fit: cover) כאשר מוגדרים רוחב וגובה.
+*/
